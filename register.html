@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VR | Register</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+ <!-- NAVBAR -->
+<nav class="navbar">
+  <div class="logo">
+    <img src="images/ins.webp">
+    <span>VR Institute</span>
+  </div>
+
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="courses.html">Courses</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="register.html">Register</a></li>
+    <li><a href="testimonials.html">Testimonials</a></li>
+    <li><a href="signup.html">Sign Up</a></li>
+
+    <li id="profileBox" style="display:none">
+      <div class="profile">
+        <div id="avatarCircle" class="avatar"></div>
+        <span id="usernameDisplay"></span>
+        <button onclick="logout()">Logout</button>
+      </div>
+    </li>
+  </ul>
+</nav>
+
+<section id="register">
+  <h2 style="text-align:center;margin-bottom:25px;">Student Registration</h2>
+
+  <form id="registerForm" class="form-box">
+    <input type="text" name="user_name" placeholder="Your Name" required />
+    <input type="email" name="user_email" placeholder="Your Email" required />
+    <input type="tel" name="phone" placeholder="Phone Number" required />
+
+    <select name="course_name" required>
+      <option value="">Select Course</option>
+      <option value="Web Development">Web Development</option>
+      <option value="Data Science">Data Science</option>
+      <option value="Cloud Fundamentals">Cloud Fundamentals</option>
+      <option value="UI/UX Design">UI/UX Design</option>
+      <option value="Software Development">Software Development</option>
+      <option value="Digital Marketing">Digital Marketing</option>
+      <option value="Mobile App Development">Mobile App Development</option>
+      <option value="Hosting Service">Hosting Service</option>
+    </select>
+
+    <!-- Hidden fields (filled dynamically) -->
+    <input type="hidden" name="course_duration">
+    <input type="hidden" name="course_fees">
+    <input type="hidden" name="course_advantages">
+    <input type="hidden" name="course_curriculum">
+
+    <button type="submit">Register</button>
+    <div class="msg" id="msg"></div>
+  </form>
+</section>
+
+<footer>© 2026 VR Institute | All Rights Reserved</footer>
+
+<!-- EmailJS -->
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+<script>
+/* ===== EMAILJS INIT ===== */
+emailjs.init("OSMqnJrr2OXzKcoQE"); // PUBLIC KEY
+
+/* ===== COURSE DATA ===== */
+const courseData = {
+  "Web Development": {
+    duration: "6 Months",
+    fees: "₹30,000",
+    advantages: `• HTML, CSS, JS & React
+• Live Projects
+• Real-time Deployment
+• Career Guidance`,
+    curriculum: `• HTML & CSS
+• JavaScript & ES6
+• React Fundamentals
+• Backend Basics
+• Final Project`
+  },
+  "Data Science": {
+    duration: "6 Months",
+    fees: "₹35,000",
+    advantages: `• Python & ML
+• Real-world Datasets
+• Industry Tools
+• Career Support`,
+    curriculum: `• Python Basics
+• Statistics & Pandas
+• Machine Learning
+• Data Visualization
+• Capstone Project`
+  },
+  "Cloud Fundamentals": {
+    duration: "6 Months",
+    fees: "₹35,000",
+    advantages: `• AWS, Azure, GCP
+• Hands-on Labs
+• Security & Deployment
+• Industry Exposure`,
+    curriculum: `• Cloud Concepts
+• AWS & Azure Services
+• IAM & Security
+• DevOps Basics
+• Deployment`
+  },
+  "UI/UX Design": {
+    duration: "4 Months",
+    fees: "₹25,000",
+    advantages: `• Design Thinking
+• Figma & Prototyping
+• Portfolio Creation
+• Freelancing Guidance`,
+    curriculum: `• UI Principles
+• UX Research
+• Wireframing
+• Prototyping
+• Final Design Project`
+  },
+  "Software Development": {
+    duration: "6 Months",
+    fees: "₹40,000",
+    advantages: `• OOP & Agile
+• Real-time Projects
+• Git & Version Control
+• Placement Support`,
+    curriculum: `• Programming Basics
+• OOP Concepts
+• Database & Backend
+• Software Projects
+• Deployment`
+  },
+  "Digital Marketing": {
+    duration: "4 Months",
+    fees: "₹25,000",
+    advantages: `• SEO & Ads
+• Social Media
+• Analytics Tools
+• Campaign Management`,
+    curriculum: `• SEO Basics
+• Content Marketing
+• Google Ads
+• Analytics
+• Campaign Strategy`
+  },
+  "Mobile App Development": {
+    duration: "5 Months",
+    fees: "₹35,000",
+    advantages: `• Android & iOS
+• Flutter & Dart
+• Real Projects
+• Portfolio Development`,
+    curriculum: `• Flutter Basics
+• Dart Programming
+• UI Design
+• Backend Integration
+• Capstone App Project`
+  },
+  "Hosting Service": {
+    duration: "3 Months",
+    fees: "₹20,000",
+    advantages: `• Server Management
+• Cloud Hosting
+• Security Basics
+• Industry Tools`,
+    curriculum: `• Linux Basics
+• Server Setup
+• Cloud Deployment
+• Security Measures`
+  }
+};
+
+/* ===== FORM LOGIC ===== */
+const form = document.getElementById("registerForm");
+const courseSelect = form.querySelector("select[name='course_name']");
+
+courseSelect.addEventListener("change", function () {
+  const selected = this.value;
+  if (!courseData[selected]) return;
+
+  form.course_duration.value = courseData[selected].duration;
+  form.course_fees.value = courseData[selected].fees;
+  form.course_advantages.value = courseData[selected].advantages;
+  form.course_curriculum.value = courseData[selected].curriculum;
+});
+
+form.addEventListener("submit", function (e) {
+  e.preventDefault();
+
+  const msg = document.getElementById("msg");
+  msg.style.display = "block";
+  msg.style.color = "orange";
+  msg.innerText = "⏳ Sending...";
+
+  emailjs.sendForm(
+    "service_hpv0qt8",     // SERVICE ID
+    "template_fuu26y8",    // TEMPLATE ID
+    this
+  ).then(() => {
+    msg.style.color = "green";
+    msg.innerText = "✅ Registration successful. Check your email.";
+    this.reset();
+  }).catch((error) => {
+    console.error("EmailJS Error:", error);
+    msg.style.color = "red";
+    msg.innerText = "❌ Email failed. Try again.";
+  });
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cloud Fundamentals | VR Institute</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:#f4f7fa;
+  color:#111;
+}
+
+/* NAVBAR */
+nav{
+  background:#0f172a;
+  padding:14px 50px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:sticky;
+  top:0;
+  z-index:1000;
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:20px;
+  font-weight:600;
+  color:#fff;
+}
+.logo img{
+  height:40px;
+  width:40px;
+  border-radius:50%;
+}
+
+nav ul{
+  list-style:none;
+  display:flex;
+  align-items:center;
+  gap:22px;
+}
+
+nav ul li a{
+  color:#fff;
+  text-decoration:none;
+  font-weight:500;
+}
+nav ul li a:hover{color:#22c55e}
+
+/* HEADER WITH BACKGROUND IMAGE */
+.page-header{
+  position:relative;
+  height:420px;
+  background:url("images/cloud2.webp") center/cover no-repeat;
+  border-radius:0 0 25px 25px;
+  overflow:hidden;
+}
+
+.page-header::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(to right, rgba(15,23,42,0.85), rgba(15,23,42,0.4));
+}
+
+.header-content{
+  position:relative;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:0 60px;
+  color:#fff;
+  max-width:1200px;
+  margin:auto;
+}
+
+.header-content h1{
+  font-size:3rem;
+  font-weight:700;
+  margin-bottom:15px;
+}
+
+.header-content p{
+  font-size:1.3rem;
+  max-width:700px;
+  margin-bottom:25px;
+}
+
+.header-content a{
+  display:inline-block;
+  background:#22c55e;
+  color:#fff;
+  padding:14px 30px;
+  border-radius:10px;
+  font-weight:600;
+  text-decoration:none;
+  width:max-content;
+}
+
+.header-content a:hover{
+  background:#16a34a;
+}
+
+/* CONTAINER */
+.container{
+  max-width:1150px;
+  margin:auto;
+  padding:60px 20px;
+}
+
+/* COURSE INTRO */
+.course-intro{
+  display:flex;
+  gap:40px;
+  align-items:center;
+  margin-bottom:70px;
+}
+
+.course-intro img{
+  max-width:480px;
+  width:100%;
+  border-radius:22px;
+  box-shadow:0 20px 40px rgba(0,0,0,0.15);
+}
+
+.course-info h2{
+  font-size:2.2rem;
+  margin-bottom:15px;
+}
+
+.course-info p{
+  line-height:1.8;
+  margin-bottom:12px;
+  color:#334155;
+}
+
+.course-info .meta{
+  margin-top:15px;
+  font-weight:600;
+}
+
+/* INFO CARDS */
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:30px;
+  margin-bottom:70px;
+}
+
+.card{
+  background:#fff;
+  padding:30px 25px;
+  border-radius:22px;
+  box-shadow:0 15px 35px rgba(0,0,0,0.08);
+}
+
+.card h3{
+  color:#22c55e;
+  margin-bottom:15px;
+  font-size:1.3rem;
+}
+
+.card ul{
+  padding-left:20px;
+  line-height:1.8;
+}
+
+/* EXTRA INFO SECTION */
+.extra-info{
+  background:#0f172a;
+  color:#fff;
+  padding:60px 30px;
+  border-radius:25px;
+}
+
+.extra-info h2{
+  text-align:center;
+  font-size:2.3rem;
+  margin-bottom:40px;
+}
+
+.extra-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:30px;
+}
+
+.extra-box{
+  background:#020617;
+  padding:25px;
+  border-radius:20px;
+}
+
+.extra-box h4{
+  color:#22c55e;
+  margin-bottom:10px;
+}
+
+/* FOOTER */
+footer{
+  background:#020617;
+  color:#cbd5f5;
+  text-align:center;
+  padding:25px;
+  margin-top:60px;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .header-content{
+    padding:0 30px;
+  }
+  .header-content h1{
+    font-size:2.2rem;
+  }
+  .course-intro{
+    flex-direction:column;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">
+    <img src="images/ins.webp" alt="VR Institute">
+    VR Institute
+  </div>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="courses.html">Courses</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="register.html">Register</a></li>
+    <li><a href="testimonials.html">Testimonials</a></li>
+    <li><a href="signup.html">Sign Up</a></li>
+  </ul>
+</nav>
+
+<header class="page-header">
+  <div class="header-content">
+    <h1>Cloud Fundamentals</h1>
+    <p>Learn cloud computing concepts and platforms like AWS, Azure, and Google Cloud from scratch.</p>
+    <a href="register.html">Register Now</a>
+  </div>
+</header>
+
+<div class="container">
+
+  <section class="course-intro">
+    <img src="images/cloud.webp" alt="Cloud Fundamentals">
+    <div class="course-info">
+      <h2>Course Overview</h2>
+      <p>This course is ideal for beginners who want to start a career in cloud computing and IT infrastructure.</p>
+      <p>You will gain hands-on experience with cloud services, security, and deployment models.</p>
+      <p class="meta">⏱ Duration: 6 Months</p>
+      <p class="meta">💰 Fees: ₹35,000</p>
+    </div>
+  </section>
+
+  <section class="cards">
+    <div class="card">
+      <h3>What You Will Learn</h3>
+      <ul>
+        <li>Cloud Computing Basics</li>
+        <li>AWS, Azure & GCP Overview</li>
+        <li>Cloud Security Fundamentals</li>
+        <li>Virtual Machines & Storage</li>
+        <li>Real-Time Cloud Projects</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Career Benefits</h3>
+      <ul>
+        <li>High-demand cloud skills</li>
+        <li>Opportunities in DevOps & IT</li>
+        <li>Global job opportunities</li>
+        <li>Strong cloud foundation</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Projects Included</h3>
+      <ul>
+        <li>Cloud Infrastructure Setup</li>
+        <li>Virtual Server Deployment</li>
+        <li>Cloud Security Project</li>
+        <li>Final Capstone Project</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="extra-info">
+    <h2>Why Learn Cloud at VR Institute?</h2>
+
+    <div class="extra-grid">
+      <div class="extra-box">
+        <h4>Industry Cloud Experts</h4>
+        <p>Learn from professionals experienced in AWS, Azure, and Google Cloud platforms.</p>
+      </div>
+
+      <div class="extra-box">
+        <h4>Hands-on Cloud Labs</h4>
+        <p>Practice real-time cloud setups, deployments, and security implementations.</p>
+      </div>
+
+      <div class="extra-box">
+        <h4>Placement & Certification Support</h4>
+        <p>Guidance for cloud certifications and placement support for cloud roles.</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  © 2026 VR Institute | All Rights Reserved
+</footer>
+
+</body>
+</html>

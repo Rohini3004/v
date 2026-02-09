@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VR | Contact</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins', sans-serif;
+}
+
+body{
+  background:#f5f5f5;
+  color:#333;
+  padding-top:72px;
+}
+
+/* ===== NAVBAR (SAME AS HOME) ===== */
+.navbar{
+  position:fixed;
+  top:0;
+  width:100%;
+  height:72px;
+  padding:0 80px;
+  background:rgba(2,6,23,0.65);
+  backdrop-filter:blur(14px);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  z-index:1000;
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.logo img{
+  width:40px;
+  height:40px;
+  border-radius:50%;
+}
+
+.logo span{
+  font-size:20px;
+  font-weight:600;
+  color:#fff;
+}
+
+.nav-links{
+  list-style:none;
+  display:flex;
+  align-items:center;
+  gap:22px;
+}
+
+.nav-links a{
+  text-decoration:none;
+  color:#e5e7eb;
+  font-size:15px;
+}
+.nav-links a:hover{
+  color:#22c55e;
+}
+
+/* PROFILE */
+.profile{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.avatar{
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  background:#22c55e;
+  color:#020617;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:600;
+  text-transform:uppercase;
+}
+
+.profile span{
+  color:#22c55e;
+  font-size:14px;
+}
+
+.profile button{
+  background:#ef4444;
+  border:none;
+  padding:6px 10px;
+  border-radius:6px;
+  color:#fff;
+  cursor:pointer;
+}
+
+/* ===== CONTACT SECTION ===== */
+#contact{
+  padding:80px 20px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+
+/* Watermark */
+#contact::before{
+  content:"";
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:500px;
+  height:500px;
+  background:url("images/ins.webp") no-repeat center/contain;
+  opacity:0.08;
+  transform:translate(-50%,-50%);
+  z-index:0;
+}
+
+#contact h2{
+  font-size:36px;
+  margin-bottom:50px;
+  position:relative;
+  z-index:1;
+}
+
+.contact-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:30px;
+  max-width:1000px;
+  margin:auto;
+  position:relative;
+  z-index:1;
+}
+
+.contact-card{
+  background:#fff;
+  border-radius:20px;
+  padding:40px 20px;
+  box-shadow:0 10px 30px rgba(0,0,0,.1);
+  transition:.3s;
+}
+
+.contact-card:hover{
+  transform:translateY(-8px);
+}
+
+.contact-card h3{
+  font-size:22px;
+  margin-bottom:10px;
+}
+
+.contact-card p{
+  font-size:16px;
+}
+
+footer{
+  margin-top:60px;
+  text-align:center;
+  padding:20px;
+  background:#020617;
+  color:#fff;
+}
+
+/* MOBILE */
+@media(max-width:900px){
+  .navbar{padding:0 24px}
+  .nav-links{display:none}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar">
+  <div class="logo">
+    <img src="images/ins.webp">
+    <span>VR Institute</span>
+  </div>
+
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="courses.html">Courses</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="register.html">Register</a></li>
+    <li><a href="testimonials.html">Testimonials</a></li>
+    <li id="signupNav"><a href="signup.html">Sign Up</a></li>
+
+    <li id="profileBox" style="display:none">
+      <div class="profile">
+        <div id="avatarCircle" class="avatar"></div>
+        <span id="usernameDisplay"></span>
+        <button onclick="logout()">Logout</button>
+      </div>
+    </li>
+  </ul>
+</nav>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact">
+  <h2>Contact Us</h2>
+
+  <div class="contact-grid">
+    <div class="contact-card">
+      <h3>Phone</h3>
+      <p>+91 98765 43210</p>
+    </div>
+
+    <div class="contact-card">
+      <h3>Address</h3>
+      <p>Chennai, Tamil Nadu, India</p>
+    </div>
+
+    <div class="contact-card">
+      <h3>Email</h3>
+      <p>contact@vrinstitute.com</p>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 VR Institute | All Rights Reserved</footer>
+
+<!-- ===== AUTH SCRIPT ===== -->
+<script>
+const isLoggedIn = localStorage.getItem("loggedIn");
+const user = JSON.parse(localStorage.getItem("user"));
+
+if(isLoggedIn === "true" && user){
+  document.getElementById("loginNav").style.display="none";
+  document.getElementById("signupNav").style.display="none";
+  document.getElementById("profileBox").style.display="block";
+  document.getElementById("usernameDisplay").innerText = user.user_name;
+  document.getElementById("avatarCircle").innerText =
+    user.user_name.charAt(0).toUpperCase();
+}
+
+function logout(){
+  localStorage.removeItem("loggedIn");
+  location.href="index.html";
+}
+</script>
+
+</body>
+</html>

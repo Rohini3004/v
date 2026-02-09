@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Testimonials | VR Institute</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+<style>
+/* ===== RESET ===== */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Poppins",sans-serif;
+}
+
+/* ===== NAVBAR ===== */
+nav{
+  background:#0f172a;
+  padding:14px 50px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:sticky;
+  top:0;
+  z-index:1000;
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:20px;
+  font-weight:600;
+  color:#fff;
+}
+.logo img{
+  height:40px;
+  width:40px;
+  border-radius:50%;
+}
+
+nav ul{
+  list-style:none;
+  display:flex;
+  align-items:center;
+  gap:22px;
+}
+
+nav ul li a{
+  color:#fff;
+  text-decoration:none;
+  font-weight:500;
+}
+nav ul li a:hover{color:#22c55e}
+
+/* PROFILE */
+.profile{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.avatar{
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  background:#22c55e;
+  color:#020617;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:600;
+  text-transform:uppercase;
+}
+
+.profile button{
+  background:#ef4444;
+  border:none;
+  padding:6px 10px;
+  border-radius:6px;
+  color:#fff;
+  cursor:pointer;
+}
+
+
+/* ===== BODY – ANIMATED PREMIUM BG ===== */
+body{
+  color:#e5e7eb;
+  min-height:100vh;
+  background: linear-gradient(
+    120deg,
+    #020617,
+    #0f172a,
+    #1e293b,
+    #020617
+  );
+  background-size: 300% 300%;
+  animation: bgMove 14s ease infinite;
+}
+
+@keyframes bgMove{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+/* ===== NAVBAR ===== */
+.navbar{
+  position:fixed;
+  top:0;
+  width:100%;
+  height:72px;
+  padding:0 80px;
+  background:rgba(2,6,23,0.65);
+  backdrop-filter:blur(14px);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  z-index:1000;
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.logo img{
+  width:40px;
+  height:40px;
+  border-radius:50%;
+}
+
+.logo span{
+  font-size:20px;
+  font-weight:600;
+  color:#fff;
+}
+
+.nav-links{
+  list-style:none;
+  display:flex;
+  align-items:center;
+  gap:22px;
+}
+
+.nav-links a{
+  text-decoration:none;
+  color:#e5e7eb;
+  font-size:15px;
+}
+.nav-links a:hover{
+  color:#22c55e;
+}
+
+/* ===== PAGE TITLE ===== */
+.header{
+  margin-top:120px;
+  text-align:center;
+}
+
+.header h1{
+  font-size:2.6rem;
+  color:#fff;
+}
+
+.header span{
+  display:block;
+  width:80px;
+  height:4px;
+  background:#f97316;
+  margin:14px auto;
+  border-radius:10px;
+}
+
+/* ===== TESTIMONIALS ===== */
+.testimonials{
+  max-width:1200px;
+  margin:70px auto;
+  padding:20px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(340px,1fr));
+  gap:35px;
+}
+
+/* ===== CARD ===== */
+.card{
+  background:linear-gradient(180deg,#020617,#020617);
+  padding:34px;
+  border-radius:22px;
+  border:1px solid rgba(249,115,22,.25);
+  box-shadow:0 25px 60px rgba(0,0,0,.6);
+  transition:.4s ease;
+  position:relative;
+  overflow:hidden;
+}
+
+/* Glow border animation */
+.card::before{
+  content:"";
+  position:absolute;
+  inset:-1px;
+  background:linear-gradient(
+    120deg,
+    transparent,
+    rgba(249,115,22,.45),
+    transparent
+  );
+  opacity:0;
+  transition:.4s;
+}
+
+.card:hover::before{
+  opacity:1;
+}
+
+.card:hover{
+  transform:translateY(-10px);
+}
+
+/* ===== CONTENT ===== */
+.stars{
+  color:#fbbf24;
+  margin-bottom:16px;
+  font-size:18px;
+}
+
+.card p{
+  line-height:1.7;
+  margin-bottom:24px;
+  color:#cbd5f5;
+}
+
+.card h4{
+  color:#fff;
+  font-weight:600;
+}
+
+.card small{
+  color:#94a3b8;
+}
+
+/* ===== FOOTER ===== */
+footer{
+  background:#020617;
+  padding:30px;
+  text-align:center;
+  font-size:.85rem;
+  color:#9ca3af;
+  border-top:1px solid rgba(249,115,22,.25);
+}
+
+/* ===== MOBILE ===== */
+@media(max-width:600px){
+  nav{
+    padding:0 20px;
+  }
+  nav ul{
+    gap:18px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+ <!-- NAVBAR -->
+<nav class="navbar">
+  <div class="logo">
+    <img src="images/ins.webp">
+    <span>VR Institute</span>
+  </div>
+
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="courses.html">Courses</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="register.html">Register</a></li>
+    <li><a href="testimonials.html">Testimonials</a></li>
+    <li><a href="signup.html">Sign Up</a></li>
+
+    <li id="profileBox" style="display:none">
+      <div class="profile">
+        <div id="avatarCircle" class="avatar"></div>
+        <span id="usernameDisplay"></span>
+        <button onclick="logout()">Logout</button>
+      </div>
+    </li>
+  </ul>
+</nav>
+
+<!-- TITLE -->
+<section class="header">
+  <h1>Student Testimonials</h1>
+  <span></span>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+
+  <div class="card">
+    <div class="stars">★★★★★</div>
+    <p>
+      VR Institute transformed my career. Real-time projects and expert mentors
+      helped me land a job within two months.
+    </p>
+    <h4>Rajesh Kumar</h4>
+    <small>Web Development</small>
+  </div>
+
+  <div class="card">
+    <div class="stars">★★★★★</div>
+    <p>
+      Excellent training and placement support. The Python FST course was
+      practical and industry-oriented.
+    </p>
+    <h4>Priya Sharma</h4>
+    <small>Python Full Stack</small>
+  </div>
+
+  <div class="card">
+    <div class="stars">★★★★★</div>
+    <p>
+      The cloud platforms course helped me start my own agency. Highly recommended for serious learners.
+    </p>
+    <h4>Arun Patel</h4>
+    <small>cloud fundamentals</small>
+  </div>
+
+  <div class="card">
+    <div class="stars">★★★★★</div>
+    <p>
+   The best career decision I made. UI/UX training was well-structured, with consistent mentor support.
+    </p>
+    <h4>Sneha Reddy</h4>
+    <small>UI/UX Design</small>
+  </div>
+  
+  <div class="card">
+    <div class="stars">★★★★★</div>
+    <p>
+      Best decision of my career. 
+      Flutter training was solid, and the mentors were always available.
+    </p>
+    <h4>Shanjana</h4>
+    <small>Flutter</small>
+  </div>
+  <div class="card">
+    <div class="stars">★★★★★</div>
+    <p>
+     The AWS training was well-structured, and mentor support was consistently available.
+    </p>
+    <h4>Nasrin</h4>
+    <small>AWS</small>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  © 2026 VR Institute. All rights reserved.<br>
+  Empowering students with quality education
+</footer>
+
+</body>
+</html>

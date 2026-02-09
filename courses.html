@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VR Institute | Courses</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body, nav, h2, h3, h4, p, li, a { color: #fff; }
+    nav { display:flex; justify-content:space-between; align-items:center; padding:10px 20px; background:#111; }
+    nav ul { display:flex; list-style:none; gap:15px; }
+    nav a { color:#fff; text-decoration:none; }
+    .courses-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:20px; padding:20px; }
+    .course-card { background:#222; border-radius:10px; padding:20px; text-align:center; }
+    .course-card button, .course-card .view-btn { margin-top:10px; padding:8px 12px; border:none; border-radius:5px; cursor:pointer; }
+    .view-btn { background:#6366f1; color:#fff; text-decoration:none; display:inline-block; margin-bottom:5px; }
+    .enquiry-btn { background:#10b981; color:#fff; }
+
+    .popup-overlay { position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); display:none; justify-content:center; align-items:center; z-index:9999; }
+    .popup-box { background:#111; padding:20px; border-radius:10px; width:300px; text-align:center; color:#fff; }
+    .popup-box input, .popup-box button { width:100%; margin:8px 0; padding:10px; border-radius:5px; border:none; }
+    .popup-box button { background:#10b981; color:#fff; cursor:pointer; }
+    #closePopup { background:#ef4444; margin-top:10px; }
+    .msg { margin-top:8px; min-height:18px; }
+    footer { text-align:center; padding:15px; background:#111; color:#fff; }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="logo">
+    <img src="images/ins.webp">
+    <span>VR Institute</span>
+  </div>
+
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="courses.html">Courses</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="register.html">Register</a></li>
+    <li><a href="testimonials.html">Testimonials</a></li>
+    <li><a href="signup.html">Sign Up</a></li>
+
+    <li id="profileBox" style="display:none">
+      <div class="profile">
+        <div id="avatarCircle" class="avatar"></div>
+        <span id="usernameDisplay"></span>
+        <button onclick="logout()">Logout</button>
+      </div>
+    </li>
+  </ul>
+</nav>
+
+<section id="courses">
+  <h2 style="text-align:center;margin-bottom:30px;">Our Courses</h2>
+  <div class="courses-grid">
+
+    <!-- Web Development -->
+    <div class="course-card">
+      <div class="course-icon">💻</div>
+      <h4>Web Development</h4>
+      <p>HTML, CSS, JavaScript & React to build stunning websites.</p>
+      <p><strong>Duration:</strong> 6 Months</p>
+      <p><strong>Fees:</strong> ₹30,000</p>
+      <a href="web-development.html" class="view-btn">View Details</a>
+      
+    </div>
+
+    <!-- Data Science -->
+    <div class="course-card">
+      <div class="course-icon">📊</div>
+      <h4>Data Science</h4>
+      <p>Python, Analytics & ML Basics to unlock data insights.</p>
+      <p><strong>Duration:</strong> 6 Months</p>
+      <p><strong>Fees:</strong> ₹35,000</p>
+      <a href="dataScience.html" class="view-btn">View Details</a>
+     
+    </div>
+
+    <!-- Cloud Fundamentals -->
+    <div class="course-card">
+      <div class="course-icon">☁️</div>
+      <h4>Cloud Fundamentals</h4>
+      <p>Learn AWS, GCP & DevOps to manage cloud solutions.</p>
+      <p><strong>Duration:</strong> 6 Months</p>
+      <p><strong>Fees:</strong> ₹35,000</p>
+      <a href="cloud.html" class="view-btn">View Details</a>
+     
+    </div>
+
+    <!-- UI/UX Design -->
+    <div class="course-card">
+      <div class="course-icon">🎨</div>
+      <h4>UI/UX Design</h4>
+      <p>Figma, Prototyping & UX Principles to design amazing apps.</p>
+      <p><strong>Duration:</strong> 4 Months</p>
+      <p><strong>Fees:</strong> ₹25,000</p>
+      <a href="uiux.html" class="view-btn">View Details</a>
+    </div>
+
+    <!-- Software Development -->
+    <div class="course-card">
+      <div class="course-icon">🖥️</div>
+      <h4>Software Development</h4>
+      <p>Build real-world applications with Git, Agile & OOP principles.</p>
+      <p><strong>Duration:</strong> 6 Months</p>
+      <p><strong>Fees:</strong> ₹40,000</p>
+      <a href="software-development.html" class="view-btn">View Details</a>
+    </div>
+
+    <!-- Digital Marketing -->
+    <div class="course-card">
+      <div class="course-icon">📈</div>
+      <h4>Digital Marketing</h4>
+      <p>SEO, Social Media, Ads & Analytics to grow your business.</p>
+      <p><strong>Duration:</strong> 4 Months</p>
+      <p><strong>Fees:</strong> ₹25,000</p>
+      <a href="digital-marketing.html" class="view-btn">View Details</a>
+    </div>
+
+    <!-- Hosting Service -->
+    <div class="course-card">
+      <div class="course-icon">🖧</div>
+      <h4>Hosting Service</h4>
+      <p>Learn server management, cloud hosting & security essentials.</p>
+      <p><strong>Duration:</strong> 3 Months</p>
+      <p><strong>Fees:</strong> ₹20,000</p>
+      <a href="hosting.html" class="view-btn">View Details</a>
+    </div>
+
+    <!-- Mobile App Development -->
+    <div class="course-card">
+      <div class="course-icon">📱</div>
+      <h4>Mobile App Development</h4>
+      <p>Android & iOS apps with Flutter, Dart & real projects.</p>
+      <p><strong>Duration:</strong> 5 Months</p>
+      <p><strong>Fees:</strong> ₹35,000</p>
+      <a href="mobile-app.html" class="view-btn">View Details</a>
+    </div>
+
+  </div>
+</section>
+
+<footer>© 2026 VR Institute | All Rights Reserved</footer>
+
+
+</script>
+
+</body>
+</html>
